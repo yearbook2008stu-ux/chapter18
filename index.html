@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -31,7 +33,10 @@ main{width:min(1240px,94%);margin:26px auto 110px;flex:1}
 .editor-card{padding:22px}
 .editor-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.editor-head h2{font:500 23px 'Playfair Display';margin:0}.subtle{font-size:10px;color:var(--muted);letter-spacing:1px}
 .frame-wrap{display:flex;justify-content:center;align-items:center;min-height:450px;padding:18px;background:linear-gradient(145deg,#e9d8c1,#c6a783);border-radius:16px;overflow:hidden}
-#frame{width:min(100%,390px);aspect-ratio:2/3;background:#fffaf2;position:relative;overflow:hidden;box-shadow:0 14px 35px #38221435;border-radius:5px;touch-action:pan-y}
+#frame{width:min(100%,390px);aspect-ratio:1365/2048;background:#fffaf2;position:relative;overflow:hidden;box-shadow:0 14px 35px #38221435;border-radius:5px;touch-action:none}#frame.frame2-wide{aspect-ratio:2048/1365}
+.slot-tools{display:none;margin-top:16px;padding:15px;border:1px solid rgba(216,194,164,.22);border-radius:13px;background:rgba(48,32,24,.3)}
+.slot-tools-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.slot-tools-title{font:500 17px 'Playfair Display';color:#f5efe5}
+.slot-fields{display:grid;grid-template-columns:repeat(4,minmax(75px,1fr));gap:8px}.slot-fields label{display:flex;flex-direction:column;gap:4px;font-size:10px;color:#c4ad96}.slot-fields input,.slot-fields select{width:100%;min-width:0;padding:8px;border:1px solid rgba(216,194,164,.28);border-radius:7px;background:#302018;color:#f5efe5;font-size:11px}.slot-options{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:10px;color:#c4ad96}.slot-options label{display:flex;align-items:center;gap:5px}.slot-options input[type=checkbox]{accent-color:#a78361}.slot-design .slot{border-style:solid!important;border-color:#d8c2a4!important;cursor:move;touch-action:none}.slot-design .slot.selected{outline:2px solid #d99b5d;outline-offset:0}.slot-design .slot.locked .slot-handle{display:none}.slot-handle{position:absolute;width:10px;height:10px;border:1px solid #302018;border-radius:50%;background:#fffaf2;z-index:8;display:none}.slot-design .slot.selected .slot-handle{display:block}
 .slot{position:absolute;z-index:2;background:#f3eee7;border:1px dashed rgba(114,81,61,.45);overflow:hidden;display:flex;align-items:center;justify-content:center;color:#1384c5;font-size:11px;text-align:center;cursor:pointer}
 .slot.selected{outline:3px solid #b47b45;outline-offset:-3px;z-index:4}
 .slot img{width:100%;height:100%;object-fit:cover;pointer-events:none;user-select:none}
@@ -49,13 +54,16 @@ main{width:min(1240px,94%);margin:26px auto 110px;flex:1}
 .btn.accent{background:#a78361;color:white;border-color:#a78361}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
 input[type=file]{display:none}
-#frameArtwork{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1;pointer-events:none}
+#frameArtwork{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none}
 .manager-backdrop{position:fixed;inset:0;z-index:100;background:rgba(35,23,17,.78);display:none;align-items:center;justify-content:center;padding:18px}
 .manager-backdrop.open{display:flex}.manager{width:min(1000px,100%);max-height:94vh;overflow:auto;background:var(--cream);border-radius:18px;padding:22px;box-shadow:0 25px 80px #1e100bcc}
 .manager-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.manager-head h2{font:500 25px 'Playfair Display';margin:0}.manager-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,.85fr);gap:20px}
 .manager-stage{background:#e2d1bd;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:420px;padding:16px}
 #managerCanvas{position:relative;width:min(100%,320px);aspect-ratio:2/3;background:#fffaf2;touch-action:none;overflow:hidden;box-shadow:0 8px 25px #38221435;user-select:none}
 #managerArtwork{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.slot-handle[data-dir*="n"]{top:-5px}.slot-handle[data-dir*="s"]{bottom:-5px}.slot-handle[data-dir*="w"]{left:-5px}.slot-handle[data-dir*="e"]{right:-5px}.slot-handle[data-dir="n"],.slot-handle[data-dir="s"]{left:calc(50% - 5px);cursor:ns-resize}.slot-handle[data-dir="e"],.slot-handle[data-dir="w"]{top:calc(50% - 5px);cursor:ew-resize}.slot-handle[data-dir="nw"],.slot-handle[data-dir="se"]{cursor:nwse-resize}.slot-handle[data-dir="ne"],.slot-handle[data-dir="sw"]{cursor:nesw-resize}
+#frame:not(.slot-design) .slot{border:0!important}#frame:not(.slot-design) .slot.selected{outline:0!important}#frame.frame2-design:before,#frame.frame4-design:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(114,81,61,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(114,81,61,.12) 1px,transparent 1px);background-size:5% 5%}.slot-design .slot img{object-fit:cover!important}
+@media(max-width:520px){.slot-fields{grid-template-columns:repeat(2,minmax(90px,1fr))}}
 .manager-region{position:absolute;border:2px solid #c47d42;background:#c47d4230;cursor:move;touch-action:none}
 .manager-region.selected{border-color:#493329;background:#d8c2a455}.manager-region .resize-handle{position:absolute;width:12px;height:12px;right:-6px;bottom:-6px;background:#493329;border:2px solid #fff;border-radius:50%;cursor:nwse-resize}
 .manager-fields{display:flex;flex-direction:column;gap:11px}.manager-fields label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted)}.manager-fields input,.manager-fields select,.manager-fields textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fffaf2;color:var(--dark)}
@@ -80,6 +88,56 @@ select{border:1px solid var(--line);border-radius:9px;background:#fffaf2;padding
 .toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);background:var(--dark);color:white;padding:11px 18px;border-radius:30px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:99}.toast.show{opacity:1}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.frame-wrap{min-height:400px}.panel{order:2}.top-center{display:none}}
 @media(max-width:520px){.topbar{height:66px}.brand{font-size:20px}.top-actions .pill{display:none}main{width:96%;margin-top:16px}.editor-card,.panel{padding:15px;border-radius:16px}.frame-wrap{min-height:350px;padding:10px}.bottom-bar{gap:5px;padding:9px 5px}.bottom-bar .btn{min-width:auto;padding:10px 11px;font-size:9px}.bottom-bar .save{min-width:105px}.step-label{font-size:8px}}
+
+/* Unified editing workspace: centered frame with the photo library directly below. */
+.workspace{width:min(960px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:stretch}
+.editor-card,.panel{background:rgba(59,40,31,.97);backdrop-filter:blur(20px);border:1px solid rgba(216,194,164,.18);box-shadow:0 20px 60px rgba(20,11,7,.32)}
+.editor-card{border-radius:22px 22px 0 0;padding:clamp(16px,3vw,28px)}
+.panel{border-radius:0 0 22px 22px;border-top:0;padding:clamp(16px,3vw,28px);gap:20px}
+.panel>div:first-child{display:none}
+.editor-head{margin-bottom:20px}
+.editor-head h2{font-size:27px}
+.frame-wrap{min-height:0;padding:clamp(14px,3vw,28px);background:linear-gradient(145deg,#72513d,#493329)}
+#frame{width:min(100%,430px);flex:none}
+#frame.frame2-wide{width:min(100%,640px)}
+.panel .section:first-of-type{border-top:1px solid rgba(216,194,164,.2)}
+.photo-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:10px;max-height:260px;padding:2px;overflow:auto}
+.thumb{width:100%;height:96px;object-fit:cover;border-radius:10px;border:2px solid rgba(216,194,164,.18);transition:transform .18s,border-color .18s,box-shadow .18s}
+.thumb:hover{transform:translateY(-2px);border-color:#d8c2a4;box-shadow:0 6px 18px #160d0870}
+.thumb.active{border-color:#d8c2a4;box-shadow:0 0 0 2px #a78361}
+.upload-zone{cursor:pointer;padding:20px}
+@media(max-width:700px){.workspace{grid-template-columns:minmax(0,1fr)}.panel{order:initial}.frame-wrap{min-height:0}}
+@media(max-width:520px){.editor-card,.panel{padding:15px;border-radius:0}.editor-card{border-radius:16px 16px 0 0}.panel{border-radius:0 0 16px 16px}.frame-wrap{min-height:0}.photo-list{grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}.thumb{height:82px}}
+
+/* Desktop editing layout: preview on the left, one integrated upload library on the right. */
+@media(min-width:1000px){
+ .workspace{width:min(1240px,100%);grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:22px;align-items:start}
+ .editor-card,.panel{border-radius:22px;border:1px solid rgba(216,194,164,.14)}
+ .panel{border-top:1px solid rgba(216,194,164,.14);max-height:calc(100vh - 110px);overflow:auto}
+ .editor-card{padding:clamp(16px,2.2vw,28px)}
+ .frame-wrap{padding:clamp(14px,2.2vw,28px)}
+}
+.upload-button{width:100%;font-weight:700;letter-spacing:.4px}
+.photo-list{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));max-height:340px}
+.photo-item{position:relative;min-width:0}
+.photo-item .thumb{display:block}
+.thumb-delete{position:absolute;top:5px;right:5px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:rgba(35,23,17,.86);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.thumb-delete:hover{background:#a43e32}
+.thumb[draggable=true]{cursor:grab}
+.slot{user-select:none}
+@media(max-width:999px){.workspace{grid-template-columns:minmax(0,1fr)}.panel{max-height:none;overflow:visible}}
+
+/* Dedicated, scrollable photo gallery in the right-hand workspace column. */
+@media(min-width:1000px){
+ .panel .section:first-of-type{padding:16px;border:1px solid rgba(216,194,164,.2);border-radius:14px;background:rgba(48,32,24,.34)}
+ .photo-list{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:12px;max-height:min(48vh,460px);overflow-y:auto;overscroll-behavior:contain;padding:10px;border:1px solid rgba(216,194,164,.2);border-radius:12px;background:rgba(30,19,14,.38)}
+}
+.photo-list{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:11px;max-height:360px;overflow-y:auto;overscroll-behavior:contain;padding:10px;border:1px solid rgba(216,194,164,.2);border-radius:12px;background:rgba(30,19,14,.38)}
+.photo-item{padding:5px;border-radius:12px;background:#493329;border:1px solid rgba(216,194,164,.16);transition:border-color .18s,background .18s,transform .18s}
+.photo-item:has(.thumb.active){border-color:#d8c2a4;background:#5b4030;box-shadow:0 0 0 2px rgba(216,194,164,.22)}
+.thumb{width:100%;height:138px;aspect-ratio:4/3;object-fit:contain;background:#241710;border-radius:8px;border:2px solid transparent}
+.thumb.active{border-color:#d8c2a4;box-shadow:0 0 0 2px #a78361}
+@media(max-width:520px){.photo-list{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;padding:8px}.thumb{height:120px}}
 
 /* Warm, darker studio workspace; keep the photo preview bright and neutral. */
 body{background:#302018 center/cover fixed no-repeat;color:#f5efe5}
@@ -128,12 +186,20 @@ select,.manager-fields input,.manager-fields select,.manager-fields textarea{bac
 
   <div class="workspace">
     <section class="editor-card">
-      <div class="editor-head"><div><div class="subtle">CURRENT TEMPLATE</div><h2 id="templateName">Frame 01 — Classic</h2></div><span class="subtle" id="slotCount">0 / 4 PHOTOS</span></div>
+      <div class="editor-head"><div><div class="subtle">FRAME PREVIEW</div><h2 id="templateName">Frame 01 — Classic</h2></div><span class="subtle" id="slotCount">0 / 4 PHOTOS</span></div>
       <div class="frame-wrap">
         <div id="frame">
           <div class="frame-brand">CHAPTER.18 · PHOTO STUDIO</div>
           <div class="frame-caption">EVERY MOMENT HAS A STORY</div>
         </div>
+      </div>
+      <div class="slot-tools">
+        <div class="slot-tools-head"><div><div class="section-title" style="margin:0 0 4px">Position &amp; Size</div><div class="slot-tools-title" id="slotPositionTitle">Slot 1 · Top Left</div></div><div class="actions"><button class="btn" id="designModeBtn" type="button">Design Mode</button><button class="btn" id="previewModeBtn" type="button">Preview Mode</button><button class="btn" id="resetPositionBtn" type="button">Reset Position</button><button class="btn" id="lockPositionBtn" type="button">Lock Position</button></div></div>
+        <div class="slot-fields">
+          <label>X (px)<input id="slotX" type="number" min="0" step="1"></label><label>Y (px)<input id="slotY" type="number" min="0" step="1"></label><label>Width (px)<input id="slotW" type="number" min="1" step="1"></label><label>Height (px)<input id="slotH" type="number" min="1" step="1"></label>
+          <label>Rotation (°)<input id="slotRotation" type="number" min="-180" max="180" step="1"></label><label>Z-index<input id="slotZ" type="number" min="1" step="1"></label><label>Fit Mode<select id="slotFit"><option value="cover">Cover</option><option value="contain">Contain</option></select></label><label>Border (px)<input id="slotBorder" type="number" min="0" step="1"></label><label>Corner Radius (px)<input id="slotRadius" type="number" min="0" step="1"></label>
+        </div>
+        <div class="slot-options"><label><input id="snapGrid" type="checkbox"> Snap to Grid (10 px)</label><label>Grid size <input id="gridSize" type="number" min="1" value="10" style="width:62px"></label><label><input id="lockAspect" type="checkbox"> Khóa tỷ lệ slot</label><span>Canvas: 1365 × 2048 px · Shift khi resize để khóa tỷ lệ</span></div>
       </div>
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap">
         <span class="subtle">CHỌN Ô ẢNH ĐỂ CHỈNH SỬA</span>
@@ -146,16 +212,13 @@ select,.manager-fields input,.manager-fields select,.manager-fields textarea{bac
 
       <div class="section">
         <div class="section-title">01 / Upload photos</div>
-        <div class="actions">
-          <button class="btn primary" id="oneBtn">＋ Chọn một ảnh</button>
-          <button class="btn" id="manyBtn">＋ Chọn nhiều ảnh</button>
-          <button class="btn" id="allBtn">＋ Ảnh cho tất cả khung</button>
-        </div>
-        <input type="file" id="oneInput" accept="image/jpeg,image/png,image/webp">
+        <button class="btn primary upload-button" id="uploadBtn" type="button" onclick="document.getElementById('manyInput').click()">＋ Upload Images</button>
         <input type="file" id="manyInput" accept="image/jpeg,image/png,image/webp" multiple>
+        <input type="file" id="oneInput" accept="image/jpeg,image/png,image/webp">
         <input type="file" id="allInput" accept="image/jpeg,image/png,image/webp" multiple>
-        <div class="upload-zone" id="dropZone" style="margin-top:10px"><strong>Kéo & thả ảnh vào đây</strong>JPG · PNG · WEBP</div>
-        <div class="photo-list" id="photoList" style="margin-top:10px"></div>
+        <button id="oneBtn" type="button" style="display:none"></button><button id="manyBtn" type="button" style="display:none"></button><button id="allBtn" type="button" style="display:none"></button>
+        <div class="upload-zone" id="dropZone" style="margin-top:10px"><strong>Kéo & thả nhiều ảnh vào đây</strong>JPG · PNG · WEBP</div>
+        <div class="photo-list" id="photoList" aria-label="Thư viện ảnh" style="margin-top:10px"></div>
       </div>
 
       <div class="section">
@@ -250,53 +313,89 @@ select,.manager-fields input,.manager-fields select,.manager-fields textarea{bac
 
 <script>
 let templates=[
- {name:"Frame 01 — Classic",slots:[[8,12,84,34],[8,49,40,35],[52,49,40,35]]},
- {name:"Frame 02 — Portrait",slots:[[8,10,84,24],[8,37,84,24],[8,64,84,24]]},
- {name:"Frame 03 — Four Moments",slots:[[7,10,41,35],[52,10,41,35],[7,48,41,35],[52,48,41,35]]},
- {name:"Frame 04 — Film Strip",slots:[[12,9,76,23],[12,35,76,23],[12,61,76,23]]},
- {name:"Frame 05 — Memories",slots:[[7,9,41,25],[52,9,41,25],[7,37,41,25],[52,37,41,25],[7,65,86,22]]}
+ {name:"Frame 01 — Classic",custom:true,artwork:"https://uploads.onecompiler.io/452t4v3gw/459p5jd28/CHAPTER%2018.jpg",regions:[{x:6.5934,y:8.4961,w:41.0256,h:34.4727,radius:0,rotation:0,layer:1,fit:"cover"},{x:52.3810,y:8.3984,w:41.0256,h:34.4727,radius:0,rotation:0,layer:1,fit:"cover"},{x:6.5934,y:46.5332,w:41.0256,h:34.4238,radius:0,rotation:0,layer:1,fit:"cover"},{x:52.3810,y:46.5332,w:41.0256,h:34.4238,radius:0,rotation:0,layer:1,fit:"cover"}],slots:[[6.5934,8.4961,41.0256,34.4727],[52.3810,8.3984,41.0256,34.4727],[6.5934,46.5332,41.0256,34.4238],[52.3810,46.5332,41.0256,34.4238]]},
+ {name:"Frame 02 — Portrait",custom:true,artwork:"https://uploads.onecompiler.io/452t4v3gw/459p5jd28/CHAPTER%2018%20(1).jpg",regions:[{x:8,y:10,w:84,h:24,radius:0,rotation:0,layer:1,fit:"cover"},{x:8,y:37,w:84,h:24,radius:0,rotation:0,layer:1,fit:"cover"},{x:8,y:64,w:84,h:24,radius:0,rotation:0,layer:1,fit:"cover"}],slots:[[8,10,84,24],[8,37,84,24],[8,64,84,24]]},
+ {name:"Frame 03 — Four Moments",custom:true,artwork:"https://uploads.onecompiler.io/452t4v3gw/459p5jd28/23.jpg",regions:[{x:379/1365*100,y:217/2048*100,w:606/1365*100,h:426/2048*100,radius:0,rotation:0,layer:1,fit:"cover"},{x:379/1365*100,y:679/2048*100,w:607/1365*100,h:426/2048*100,radius:0,rotation:0,layer:1,fit:"cover"},{x:379/1365*100,y:1141/2048*100,w:606/1365*100,h:426/2048*100,radius:0,rotation:0,layer:1,fit:"cover"}],slotPixels:[[379,217,606,426],[379,679,607,426],[379,1141,606,426]],slots:[[379/1365*100,217/2048*100,606/1365*100,426/2048*100],[379/1365*100,679/2048*100,607/1365*100,426/2048*100],[379/1365*100,1141/2048*100,606/1365*100,426/2048*100]]},
+ {name:"Frame 04 — Film Strip",custom:true,artwork:"https://uploads.onecompiler.io/452t4v3gw/459p5jd28/24.jpg",regions:[{x:84/1365*100,y:83/2048*100,w:570/1365*100,h:837/2048*100,radius:0,rotation:0,layer:1,fit:"cover"},{x:710/1365*100,y:83/2048*100,w:570/1365*100,h:837/2048*100,radius:0,rotation:0,layer:1,fit:"cover"},{x:84/1365*100,y:1000/2048*100,w:570/1365*100,h:837/2048*100,radius:0,rotation:0,layer:1,fit:"cover"},{x:710/1365*100,y:1000/2048*100,w:570/1365*100,h:837/2048*100,radius:0,rotation:0,layer:1,fit:"cover"}],slotPixels:[[84,83,570,837],[710,83,570,837],[84,1000,570,837],[710,1000,570,837]],slots:[[84/1365*100,83/2048*100,570/1365*100,837/2048*100],[710/1365*100,83/2048*100,570/1365*100,837/2048*100],[84/1365*100,1000/2048*100,570/1365*100,837/2048*100],[710/1365*100,1000/2048*100,570/1365*100,837/2048*100]]},
+ {name:"Frame 05 — Memories",custom:true,artwork:"https://uploads.onecompiler.io/452t4v3gw/459p5jd28/CHAPTER%2018%20(2).jpg",regions:[{x:8,y:10,w:84,h:24,radius:0,rotation:0,layer:1,fit:"cover"},{x:8,y:37,w:84,h:24,radius:0,rotation:0,layer:1,fit:"cover"},{x:8,y:64,w:84,h:24,radius:0,rotation:0,layer:1,fit:"cover"}],slots:[[8,10,84,24],[8,37,84,24],[8,64,84,24]]},
+ {name:"CHAPTER.18 Christmas 2026",custom:true,exportNative:true,artwork:"https://uploads.onecompiler.io/452t4v3gw/459p5jd28/CHAPTER%2018%20(3).jpg",regions:[{x:7.5,y:12,w:40,h:17,radius:0,rotation:0,layer:1,fit:"cover"},{x:52.5,y:12,w:40,h:17,radius:0,rotation:0,layer:1,fit:"cover"},{x:7.5,y:33,w:40,h:17,radius:0,rotation:0,layer:1,fit:"cover"},{x:52.5,y:33,w:40,h:17,radius:0,rotation:0,layer:1,fit:"cover"},{x:7.5,y:54,w:40,h:17,radius:0,rotation:0,layer:1,fit:"cover"},{x:52.5,y:54,w:40,h:17,radius:0,rotation:0,layer:1,fit:"cover"},{x:7.5,y:75,w:40,h:17,radius:0,rotation:0,layer:1,fit:"cover"},{x:52.5,y:75,w:40,h:17,radius:0,rotation:0,layer:1,fit:"cover"}],slots:[[7.5,12,40,17],[52.5,12,40,17],[7.5,33,40,17],[52.5,33,40,17],[7.5,54,40,17],[52.5,54,40,17],[7.5,75,40,17],[52.5,75,40,17]]}
 ];
+const FRAME6_INDEX=5;
+const FRAME6_FIXED_REGIONS=templates[FRAME6_INDEX].regions.map(r=>({...r}));
+const FRAME6_FIXED_SLOTS=FRAME6_FIXED_REGIONS.map(r=>[r.x,r.y,r.w,r.h]);
 const filters={
  original:"none",bw:"grayscale(1)",warm:"sepia(.25) saturate(1.25) contrast(1.05)",vintage:"sepia(.38) contrast(.9) saturate(.8)",cream:"sepia(.16) brightness(1.08) saturate(.78)",mocha:"sepia(.48) saturate(.85) contrast(1.08)",classic:"contrast(1.12) saturate(.82) sepia(.12)"
 };
-let photos=[],current=0,selected=0,states=templates.map(t=>t.slots.map(()=>null)),history=[];
+let photos=[],current=0,selected=0,activePhotoIndex=-1,states=templates.map(t=>t.slots.map(()=>null)),history=[];
+const CANVAS_W=1365,CANVAS_H=2048,FRAME2_W=2048,FRAME2_H=1365;
+function canvasWidth(i=current){return i===1?FRAME2_W:CANVAS_W}
+function canvasHeight(i=current){return i===1?FRAME2_H:CANVAS_H}
+let slotLayouts=[],slotMode="design",slotDrag=null,photoDrag=null;
+const DEFAULT_SLOT_PIXELS=[{x:90,y:174,w:560,h:706},{x:715,y:172,w:560,h:706},{x:90,y:953,w:560,h:705},{x:715,y:953,w:560,h:705}];
+const FRAME2_SLOTS=[[8,10,24,80],[38,10,24,80],[68,10,24,80]];
+const SLOT_NAMES=["Top Left","Top Right","Bottom Left","Bottom Right"];
 const BUILTIN_COUNT=templates.length;
+const BUILTIN_GEOMETRY=templates.slice(0,BUILTIN_COUNT).map(t=>t.regions.map(r=>({...r})));
+function layoutKey(i){return `chapter18-slot-layout-v1-${templates[i].id||templates[i].name}`}
+function ensureSlotLayout(i){if(slotLayouts[i])return slotLayouts[i];const t=templates[i],cw=canvasWidth(i),ch=canvasHeight(i),isBuiltin=i<BUILTIN_COUNT;let initial=isBuiltin?BUILTIN_GEOMETRY[i].map(r=>({x:r.x/100*cw,y:r.y/100*ch,w:r.w/100*cw,h:r.h/100*ch,rotation:r.rotation||0,zIndex:(r.layer||1)+1,fit:r.fit||"cover",border:0,radius:r.radius||0,locked:true,lockAspect:false})):t.slots.map((s,j)=>{const r=t.custom?t.regions?.[j]:null;return {x:s[0]/100*cw,y:s[1]/100*ch,w:s[2]/100*cw,h:s[3]/100*ch,rotation:r?.rotation||0,zIndex:(r?.layer||1)+1,fit:r?.fit||"cover",border:0,radius:r?.radius||0,locked:false,lockAspect:true}});if(!isBuiltin)try{const saved=JSON.parse(localStorage.getItem(layoutKey(i)));if(Array.isArray(saved)&&saved.length===initial.length)initial=initial.map((d,j)=>({...d,...saved[j]}))}catch(e){}slotLayouts[i]=initial;return initial}
+function persistSlotLayout(i=current){try{localStorage.setItem(layoutKey(i),JSON.stringify(slotLayouts[i]))}catch(e){}}
 let managerImage=null,managerImageUrl="",managerRegions=[],managerSelected=-1,managerTemplateIndex=-1,managerDrawing=null;
 const DB_NAME="chapter18-photo-editor",DB_STORE="templates";
 const $=id=>document.getElementById(id);
 const frame=$("frame");
 function notify(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-function saveHistory(){history.push(JSON.stringify({states,selected,current}));if(history.length>30)history.shift()}
+function saveHistory(){history.push(JSON.stringify({states,photos,selected,current}));if(history.length>30)history.shift()}
 function countFilled(){return states[current].filter(Boolean).length}
 function drawTabs(){
  $("tabs").innerHTML=templates.map((t,i)=>({t,i})).filter(x=>x.i<BUILTIN_COUNT||x.t.active!==false).map(({t,i})=>`<button class="tab ${i===current?'active':''}" data-i="${i}">○ ${t.name}</button>`).join("");
  document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{current=+b.dataset.i;selected=0;render()});
 }
 function render(){
- drawTabs();frame.querySelectorAll(".slot,#frameArtwork").forEach(n=>n.remove());
+ drawTabs();ensureSlotLayout(current); frame.classList.toggle("slot-design",slotMode==="design");frame.classList.toggle("frame2-design",current===1&&slotMode==="design");frame.classList.toggle("frame4-design",current===3&&slotMode==="design");frame.classList.toggle("frame2-wide",current===1);frame.style.aspectRatio=current===1?`${FRAME2_W}/${FRAME2_H}`:`${CANVAS_W}/${CANVAS_H}`;frame.querySelectorAll(".slot,#frameArtwork").forEach(n=>n.remove());
  const t=templates[current];$("templateName").textContent=t.name;$("panelTitle").textContent=t.name;
  $("frame").querySelector(".frame-brand").style.display=t.custom?"none":"";
  $("frame").querySelector(".frame-caption").style.display=t.custom?"none":"";
  $("frameNumber").textContent=`FRAME ${current+1} / 5`;$("progress").style.width=((current+1)*20)+"%";
- $("slotCount").textContent=`${countFilled()} / ${t.slots.length} PHOTOS`;
+ $("slotCount").textContent=`${countFilled()} USED · ${t.slots.length-countFilled()} SLOTS OPEN`;
  $("photoCount").textContent=photos.length;
  t.slots.forEach((s,i)=>{
-  const el=document.createElement("div");el.className="slot"+(i===selected?" selected":"");
-  el.style.cssText=`left:${s[0]}%;top:${s[1]}%;width:${s[2]}%;height:${s[3]}%`;
+  const el=document.createElement("div"),d=ensureSlotLayout(current)[i];el.className="slot"+(i===selected?" selected":"")+(d.locked?" locked":"");el.dataset.index=i;
+  const cw=canvasWidth(),ch=canvasHeight();el.style.cssText=`left:${d.x/cw*100}%;top:${d.y/ch*100}%;width:${d.w/cw*100}%;height:${d.h/ch*100}%;transform:rotate(${d.rotation||0}deg);z-index:${d.zIndex||1};border-width:${Math.max(0,d.border||0)*frame.clientWidth/cw}px;border-radius:${Math.max(0,d.radius||0)*frame.clientWidth/cw}px`;
+  el.style.background="transparent";
   const st=states[current][i];
   const region=t.custom?t.regions[i]:null;
-  if(region){el.style.borderRadius=`${region.radius||0}px`;el.style.transform=`rotate(${region.rotation||0}deg)`;el.style.zIndex=String(Math.max(i===selected?4:2,region.layer||1));el.style.background="transparent"}
-  if(st){const im=document.createElement("img");im.src=st.src;im.style.filter=`${filters[st.filter||"original"]} brightness(${st.brightness||100}%) contrast(${st.contrast||100}%) saturate(${st.saturation||100}%)`;im.style.objectFit=region?.fit||"cover";el.appendChild(im)}
-  else el.innerHTML='<div class="placeholder"><span class="camera">◎</span><b>＋ Thêm hình ảnh</b></div>';
-  el.onclick=()=>{selected=i;render();loadControls()};
+  if(st){const im=document.createElement("img");im.src=st.src;im.style.filter=`${filters[st.filter||"original"]} brightness(${st.brightness||100}%) contrast(${st.contrast||100}%) saturate(${st.saturation||100}%)`;im.style.objectFit=d.fit||"cover";im.style.transform=`translate(${(st.x||0)*frame.clientWidth/cw}px,${(st.y||0)*frame.clientWidth/cw}px) scale(${st.zoom||1}) rotate(${st.rotate||0}deg)`;el.appendChild(im)}
+  else if(slotMode==="design")el.innerHTML='<div class="placeholder"><span class="camera">◎</span><b>＋ Thêm hình ảnh</b></div>';
+  if(slotMode==="design")["nw","n","ne","e","se","s","sw","w"].forEach(dir=>{const h=document.createElement("span");h.className="slot-handle";h.dataset.dir=dir;el.appendChild(h)});
+  el.onpointerdown=e=>beginSlotDrag(e,i);
+  el.onclick=e=>{if(slotDrag?.moved)return;selected=i;render();loadControls()};
+  el.ondragover=e=>{e.preventDefault();e.dataTransfer.dropEffect="copy"};
+  el.ondrop=e=>{e.preventDefault();const photoIndex=Number(e.dataTransfer.getData("text/plain"));if(Number.isInteger(photoIndex)&&photos[photoIndex]){saveHistory();selected=i;states[current][i]=makeState(photos[photoIndex].src);render()}};
   frame.appendChild(el);
  });
- if(t.custom&&t.artwork){const art=document.createElement("img");art.id="frameArtwork";art.src=t.artwork;art.alt="Frame artwork";frame.appendChild(art)}
- renderPhotos();loadControls();
+ if(t.custom&&t.artwork){const art=document.createElement("img");art.id="frameArtwork";art.src=t.artwork;art.alt="Frame artwork";if(t.exportNative)art.onload=()=>{if(templates[current]===t)frame.style.aspectRatio=`${art.naturalWidth}/${art.naturalHeight}`};frame.appendChild(art)}
+ renderPhotos();loadControls();syncSlotControls();
 }
+function syncSlotControls(){const d=ensureSlotLayout(current)[selected];if(!d)return;$('slotPositionTitle').textContent=`Slot ${selected+1} · ${SLOT_NAMES[selected]||`Photo Slot ${selected+1}`}`;[['slotX','x'],['slotY','y'],['slotW','w'],['slotH','h'],['slotRotation','rotation'],['slotZ','zIndex'],['slotFit','fit'],['slotBorder','border'],['slotRadius','radius']].forEach(([id,key])=>$(id).value=d[key]??(key==='fit'?'cover':0));const fixed=current<BUILTIN_COUNT;['slotX','slotY','slotW','slotH','slotRotation'].forEach(id=>$(id).disabled=fixed||d.locked);$('lockAspect').checked=!!d.lockAspect;$('lockAspect').disabled=fixed||d.locked;$('lockPositionBtn').disabled=fixed;$('resetPositionBtn').disabled=fixed;$('lockPositionBtn').textContent=fixed?'Position Fixed':d.locked?'Unlock Position':'Lock Position'} 
+function updateSlotView(i=selected){const d=ensureSlotLayout(current)[i],el=frame.querySelector(`.slot[data-index="${i}"]`);if(!d||!el)return;const cw=canvasWidth(),ch=canvasHeight();el.style.left=`${d.x/cw*100}%`;el.style.top=`${d.y/ch*100}%`;el.style.width=`${d.w/cw*100}%`;el.style.height=`${d.h/ch*100}%`;el.style.transform=`rotate(${d.rotation||0}deg)`;el.style.zIndex=String(d.zIndex||1);el.style.borderWidth=`${Math.max(0,d.border||0)*frame.clientWidth/cw}px`;el.style.borderRadius=`${Math.max(0,d.radius||0)*frame.clientWidth/cw}px`;const im=el.querySelector('img');if(im)im.style.objectFit=d.fit||'cover'}
+function roundGrid(n){if(!$('snapGrid').checked)return n;const size=Math.max(1,+$('gridSize').value||10);return Math.round(n/size)*size}
+function beginSlotDrag(e,i){const d=ensureSlotLayout(current)[i];if(slotMode==="preview"&&states[current][i]){e.preventDefault();selected=i;const st=states[current][i];photoDrag={i,startX:e.clientX,startY:e.clientY,x:st.x||0,y:st.y||0};frame.setPointerCapture(e.pointerId);return}if(slotMode!=="design"||d.locked)return;e.preventDefault();const handle=e.target.closest(".slot-handle");selected=i;frame.querySelectorAll(".slot").forEach(el=>el.classList.toggle("selected",+el.dataset.index===i));syncSlotControls();slotDrag={i,dir:handle?.dataset.dir||null,startX:e.clientX,startY:e.clientY,origin:{x:d.x,y:d.y,w:d.w,h:d.h},ratio:d.w/d.h,moved:false};frame.setPointerCapture(e.pointerId)}
+frame.addEventListener('pointermove',e=>{if(photoDrag){const rect=frame.getBoundingClientRect(),st=states[current][photoDrag.i],factor=canvasWidth()/rect.width;st.x=photoDrag.x+(e.clientX-photoDrag.startX)*factor;st.y=photoDrag.y+(e.clientY-photoDrag.startY)*factor;renderSlotOnly(photoDrag.i);return}if(!slotDrag)return;const drag=slotDrag,d=ensureSlotLayout(current)[drag.i],rect=frame.getBoundingClientRect(),cw=canvasWidth(),ch=canvasHeight(),dx=(e.clientX-drag.startX)/rect.width*cw,dy=(e.clientY-drag.startY)/rect.height*ch,o=drag.origin;drag.moved=true;if(!drag.dir){d.x=roundGrid(Math.max(0,Math.min(cw-d.w,o.x+dx)));d.y=roundGrid(Math.max(0,Math.min(ch-d.h,o.y+dy)))}else{let x=o.x,y=o.y,w=o.w,h=o.h,dir=drag.dir;if(dir.includes('e'))w=Math.max(1,o.w+dx);if(dir.includes('s'))h=Math.max(1,o.h+dy);if(dir.includes('w')){w=Math.max(1,o.w-dx);x=o.x+o.w-w}if(dir.includes('n')){h=Math.max(1,o.h-dy);y=o.y+o.h-h}if(e.shiftKey||d.lockAspect){if(dir==='e'||dir==='w')h=w/drag.ratio;else if(dir==='n'||dir==='s')w=h*drag.ratio;else if(Math.abs(dx/o.w)>Math.abs(dy/o.h))h=w/drag.ratio;else w=h*drag.ratio;if(dir.includes('w'))x=o.x+o.w-w;if(dir.includes('n'))y=o.y+o.h-h}d.x=roundGrid(Math.max(0,Math.min(cw-1,x)));d.y=roundGrid(Math.max(0,Math.min(ch-1,y)));d.w=roundGrid(Math.max(1,Math.min(cw-d.x,w)));d.h=roundGrid(Math.max(1,Math.min(ch-d.y,h)))}updateSlotView(drag.i);syncSlotControls()});
+frame.addEventListener('pointerup',()=>{photoDrag=null;if(slotDrag){persistSlotLayout();setTimeout(()=>{if(slotDrag)slotDrag.moved=false},0);slotDrag=null}});
 function renderPhotos(){
  $("photoList").innerHTML="";
- photos.forEach((p,i)=>{const im=document.createElement("img");im.src=p.src;im.className="thumb";im.title=p.name;im.onclick=()=>assignPhoto(i);$("photoList").appendChild(im)});
+ photos.forEach((p,i)=>{
+  const item=document.createElement("div");item.className="photo-item";
+  const im=document.createElement("img");im.src=p.src;im.className="thumb"+(i===activePhotoIndex?" active":"");im.title=p.name;im.alt=`Chọn ảnh: ${p.name}`;im.draggable=true;im.onclick=()=>assignPhoto(i);
+  im.ondragstart=e=>{e.dataTransfer.setData("text/plain",String(i));e.dataTransfer.effectAllowed="copy"};
+  const remove=document.createElement("button");remove.type="button";remove.className="thumb-delete";remove.textContent="×";remove.title=`Xóa ${p.name}`;remove.setAttribute("aria-label",`Xóa ảnh ${p.name}`);remove.onclick=e=>{e.stopPropagation();removePhoto(i)};
+  item.append(im,remove);$("photoList").appendChild(item);
+ });
+}
+function removePhoto(index){
+   const photo=photos[index];if(!photo)return;saveHistory();
+ states.forEach(slots=>slots.forEach((st,i)=>{if(st?.src===photo.src)slots[i]=null}));
+ photos.splice(index,1);if(activePhotoIndex===index)activePhotoIndex=-1;else if(activePhotoIndex>index)activePhotoIndex--;render();notify("Đã xóa ảnh khỏi thư viện.");
 }
 function loadControls(){
  const st=states[current][selected]||{};
@@ -313,12 +412,11 @@ function addFiles(files,assignAll=false){
  render();notify(`${valid.length} ảnh đã được thêm.`);
 }
 function makeState(src){return {src,x:0,y:0,zoom:1,rotate:0,brightness:100,contrast:100,saturation:100,filter:"original"}}
-function assignPhoto(i){saveHistory();states[current][selected]=makeState(photos[i].src);render()}
+function assignPhoto(i){if(!photos[i])return;saveHistory();activePhotoIndex=i;states[current][selected]=makeState(photos[i].src);render()}
 function assignSelectedFile(file){if(!file)return;addFiles([file]);let p=photos[photos.length-1];saveHistory();states[current][selected]=makeState(p.src);render()}
 $("oneBtn").onclick=()=>$("oneInput").click();$("manyBtn").onclick=()=>$("manyInput").click();$("allBtn").onclick=()=>$("allInput").click();
 $("oneInput").onchange=e=>assignSelectedFile(e.target.files[0]);
-$("manyInput").onchange=e=>addFiles(e.target.files);
-$("allInput").onchange=e=>addFiles(e.target.files,true);
+$("manyInput").onchange=e=>{addFiles(e.target.files);e.target.value=""};
 $("addBtn").onclick=()=>$("oneInput").click();
 $("replaceBtn").onclick=()=>$("oneInput").click();
 $("autoBtn").onclick=()=>{if(!photos.length)return notify("Hãy tải ảnh lên trước.");saveHistory();let p=0;states[current].forEach((st,i)=>{if(!st&&p<photos.length)states[current][i]=makeState(photos[p++].src)});render();notify("Đã tự động điền ảnh vào các ô trống.")};
@@ -327,7 +425,7 @@ $("dropZone").ondragover=e=>{e.preventDefault();$("dropZone").style.background="
 $("dropZone").ondragleave=()=>{$("dropZone").style.background="#f8f1e7"};
 $("dropZone").ondrop=e=>{e.preventDefault();addFiles(e.dataTransfer.files);$("dropZone").style.background="#f8f1e7"};
 ["zoom","rotate","brightness","contrast","saturation"].forEach(k=>$(k).oninput=()=>{const st=states[current][selected];if(!st)return;st[k]=+$(k).value;renderSlotOnly()});
-function renderSlotOnly(){const el=frame.querySelectorAll(".slot")[selected],st=states[current][selected];if(!el||!st)return;const im=el.querySelector("img");if(im){im.style.transform=`translate(${st.x}px,${st.y}px) scale(${st.zoom}) rotate(${st.rotate}deg)`;im.style.filter=`${filters[st.filter]} brightness(${st.brightness}%) contrast(${st.contrast}%) saturate(${st.saturation}%)`}}
+function renderSlotOnly(i=selected){const el=frame.querySelector(`.slot[data-index="${i}"]`),st=states[current][i];if(!el||!st)return;const im=el.querySelector("img"),cw=canvasWidth();if(im){im.style.transform=`translate(${(st.x||0)*frame.clientWidth/cw}px,${(st.y||0)*frame.clientWidth/cw}px) scale(${st.zoom||1}) rotate(${st.rotate||0}deg)`;im.style.filter=`${filters[st.filter||"original"]} brightness(${st.brightness}%) contrast(${st.contrast}%) saturate(${st.saturation}%)`}}
 document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{const st=states[current][selected];if(!st)return notify("Hãy chọn ô ảnh trước.");st.filter=b.dataset.filter;loadControls();renderSlotOnly()});
 $("applyAll").onclick=()=>{const st=states[current][selected];if(!st)return;saveHistory();states[current]=states[current].map(x=>x?{...x,filter:st.filter}:x);render()};
 function move(x,y){const st=states[current][selected];if(!st)return;st.x=(st.x||0)+x;st.y=(st.y||0)+y;renderSlotOnly()}
@@ -341,7 +439,12 @@ $("allBwBtn").onclick=()=>{saveHistory();states[current]=states[current].map(s=>
 $("skipBtn").onclick=()=>{current=(current+1)%5;selected=0;render()};
 $("undoBtn").onclick=()=>{if(!history.length)return notify("Không có thao tác để hoàn tác.");const h=JSON.parse(history.pop());states=h.states;selected=h.selected;current=h.current;render()};
 $("saveBtn").onclick=$("exportBtn").onclick=exportImage;
-function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
+function loadImage(src){return new Promise((resolve,reject)=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>resolve(im);im.onerror=()=>reject(new Error(`Không thể tải ảnh hoặc artwork chưa cho phép CORS: ${src}`));im.src=src})}
+$('designModeBtn').onclick=()=>{slotMode='design';render()};$('previewModeBtn').onclick=()=>{slotMode='preview';render()};
+[['slotX','x'],['slotY','y'],['slotW','w'],['slotH','h'],['slotRotation','rotation'],['slotZ','zIndex'],['slotFit','fit'],['slotBorder','border'],['slotRadius','radius']].forEach(([id,key])=>$(id).oninput=()=>{const d=ensureSlotLayout(current)[selected],v=$(id).value,cw=canvasWidth(),ch=canvasHeight();d[key]=key==='fit'?v:(+v||0);if(key==='x'||key==='y')d[key]=Math.max(0,Math.min(key==='x'?cw-d.w:ch-d.h,d[key]));if(key==='w')d.w=Math.max(1,Math.min(cw-d.x,d.w));if(key==='h')d.h=Math.max(1,Math.min(ch-d.y,d.h));updateSlotView();persistSlotLayout();syncSlotControls()});
+$('resetPositionBtn').onclick=()=>{const t=templates[current],slots=current===1?FRAME2_SLOTS:t.slots,d=t.slotPixels?.[selected],defaults=current===0?DEFAULT_SLOT_PIXELS[selected]:null,r=t.custom?t.regions?.[selected]:null,s=slots[selected],cw=canvasWidth(),ch=canvasHeight();ensureSlotLayout(current)[selected]=d?{x:d[0],y:d[1],w:d[2],h:d[3],rotation:r?.rotation||0,zIndex:(r?.layer||1)+1,fit:r?.fit||'cover',border:0,radius:r?.radius||0,locked:false,lockAspect:true}:defaults?{...defaults,rotation:0,zIndex:2,fit:'cover',border:0,radius:0,locked:false,lockAspect:false}:{x:s[0]/100*cw,y:s[1]/100*ch,w:s[2]/100*cw,h:s[3]/100*ch,rotation:r?.rotation||0,zIndex:(r?.layer||1)+1,fit:r?.fit||'cover',border:0,radius:r?.radius||0,locked:false,lockAspect:false};ensureSlotLayout(current)[selected].locked=current===2||current===3||current===4;persistSlotLayout();render()};
+$('lockPositionBtn').onclick=()=>{const d=ensureSlotLayout(current)[selected];d.locked=!d.locked;persistSlotLayout();syncSlotControls()};$('lockAspect').onchange=()=>{const d=ensureSlotLayout(current)[selected];d.lockAspect=$('lockAspect').checked;persistSlotLayout()};
+
 function openTemplateDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(DB_STORE,{keyPath:"id"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function getSavedTemplates(){const db=await openTemplateDB();return new Promise((resolve,reject)=>{const req=db.transaction(DB_STORE,"readonly").objectStore(DB_STORE).getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)})}
 async function putSavedTemplate(item){const db=await openTemplateDB();return new Promise((resolve,reject)=>{const tx=db.transaction(DB_STORE,"readwrite");tx.objectStore(DB_STORE).put(item);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
@@ -352,48 +455,52 @@ $("studioBtn").onclick=()=>setManagerOpen(true);$("closeManager").onclick=()=>se
 $("managerBackdrop").onclick=e=>{if(e.target===$("managerBackdrop"))setManagerOpen(false)};
 $("managerFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;if(!["image/png","image/jpeg","image/webp"].includes(file.type))return notify("Chọn PNG, JPG hoặc WEBP.");managerImage=await fileAsDataURL(file);managerImageUrl=managerImage;$("managerArtwork").src=managerImage;const image=await loadImage(managerImage);$("managerCanvas").style.aspectRatio=`${image.naturalWidth} / ${image.naturalHeight}`;$("managerStatus").textContent=`Artwork ${image.naturalWidth} × ${image.naturalHeight} px · vùng ảnh được lưu theo phần trăm.`};
 function managerRect(box){const stage=$("managerCanvas").getBoundingClientRect();return {x:box.x/100*stage.width,y:box.y/100*stage.height,w:box.w/100*stage.width,h:box.h/100*stage.height}}
-function drawManager(){const library=$("managerLibrary");if(library)library.innerHTML=templates.slice(BUILTIN_COUNT).map((t,i)=>`<button class="btn" data-template="${i+BUILTIN_COUNT}">${t.active===false?"◌ ":"● "}${t.name}</button>`).join("");library?.querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>loadTemplateIntoManager(+b.dataset.template));const canvas=$("managerCanvas");canvas.innerHTML='<img id="managerArtwork" alt="Thiết kế frame">';if(managerImage)$("managerArtwork").src=managerImage;canvas.style.aspectRatio=managerImage?canvas.style.aspectRatio:"2 / 3";managerRegions.forEach((r,i)=>{const d=document.createElement("div");d.className="manager-region"+(i===managerSelected?" selected":"");const q=managerRect(r);Object.assign(d.style,{left:q.x+"px",top:q.y+"px",width:q.w+"px",height:q.h+"px",zIndex:String(r.layer||1),borderRadius:(r.radius||0)+"px",transform:`rotate(${r.rotation||0}deg)`});d.dataset.index=i;d.innerHTML='<span class="resize-handle"></span>';canvas.appendChild(d)});syncRegionFields()}
-function syncRegionFields(){const r=managerRegions[managerSelected];["regionX","regionY","regionW","regionH"].forEach((id,i)=>$(id).value=r?+[r.x,r.y,r.w,r.h][i].toFixed(1):"");$("regionRadius").value=r?.radius||0;$("regionRotation").value=r?.rotation||0;$("regionLayer").value=r?.layer||1;$("regionFit").value=r?.fit||"cover"}
-function updateManagerRegion(){const r=managerRegions[managerSelected];if(!r)return;r.x=Math.max(0,Math.min(100,+$("regionX").value||0));r.y=Math.max(0,Math.min(100,+$("regionY").value||0));r.w=Math.max(.1,Math.min(100-r.x,+$("regionW").value||1));r.h=Math.max(.1,Math.min(100-r.y,+$("regionH").value||1));r.radius=+$("regionRadius").value||0;r.rotation=+$("regionRotation").value||0;r.layer=+$("regionLayer").value||1;r.fit=$("regionFit").value;drawManager()}
+function drawManager(){const library=$("managerLibrary");if(library)library.innerHTML=templates.map((t,i)=>`<button class="btn" data-template="${i}">${t.active===false?"◌ ":"● "}${t.name}</button>`).join("");library?.querySelectorAll("[data-template]").forEach(b=>b.onclick=()=>loadTemplateIntoManager(+b.dataset.template));const canvas=$("managerCanvas"),fixedGeometry=managerTemplateIndex>=0&&managerTemplateIndex<BUILTIN_COUNT;canvas.innerHTML='<img id="managerArtwork" alt="Thiết kế frame">';if(managerImage)$("managerArtwork").src=managerImage;canvas.style.aspectRatio=managerImage?canvas.style.aspectRatio:"2 / 3";managerRegions.forEach((r,i)=>{const d=document.createElement("div");d.className="manager-region"+(i===managerSelected?" selected":"")+(fixedGeometry?" geometry-locked":"");const q=managerRect(r);Object.assign(d.style,{left:q.x+"px",top:q.y+"px",width:q.w+"px",height:q.h+"px",zIndex:String(r.layer||1),borderRadius:(r.radius||0)+"px",transform:`rotate(${r.rotation||0}deg)`});d.dataset.index=i;if(!fixedGeometry)d.innerHTML='<span class="resize-handle"></span>';canvas.appendChild(d)});syncRegionFields()}
+function syncRegionFields(){const r=managerRegions[managerSelected],fixedGeometry=managerTemplateIndex>=0&&managerTemplateIndex<BUILTIN_COUNT;["regionX","regionY","regionW","regionH"].forEach((id,i)=>{$(id).value=r?+[r.x,r.y,r.w,r.h][i].toFixed(1):"";$(id).disabled=fixedGeometry});["regionRadius","regionRotation","regionLayer","regionFit"].forEach(id=>$(id).disabled=fixedGeometry);$("addRegion").disabled=fixedGeometry;$("deleteRegion").disabled=fixedGeometry||managerSelected<0;$("regionRadius").value=r?.radius||0;$("regionRotation").value=r?.rotation||0;$("regionLayer").value=r?.layer||1;$("regionFit").value=r?.fit||"cover"}
+function updateManagerRegion(){if(managerTemplateIndex>=0&&managerTemplateIndex<BUILTIN_COUNT)return;const r=managerRegions[managerSelected];if(!r)return;r.x=Math.max(0,Math.min(100,+$("regionX").value||0));r.y=Math.max(0,Math.min(100,+$("regionY").value||0));r.w=Math.max(.1,Math.min(100-r.x,+$("regionW").value||1));r.h=Math.max(.1,Math.min(100-r.y,+$("regionH").value||1));r.radius=+$("regionRadius").value||0;r.rotation=+$("regionRotation").value||0;r.layer=+$("regionLayer").value||1;r.fit=$("regionFit").value;drawManager()}
 ["regionX","regionY","regionW","regionH","regionRadius","regionRotation","regionLayer","regionFit"].forEach(id=>$(id).onchange=updateManagerRegion);
-$("managerCanvas").onpointerdown=e=>{const canvas=$("managerCanvas"),rect=canvas.getBoundingClientRect(),el=e.target.closest(".manager-region"),idx=el?+el.dataset.index:-1;managerSelected=idx;const resize=e.target.classList.contains("resize-handle");if(el){const r=managerRegions[idx];managerDrawing={mode:resize?"resize":"move",index:idx,startX:e.clientX,startY:e.clientY,origin:{...r}}}else{managerDrawing={mode:"create",startX:e.clientX,startY:e.clientY,rect};managerRegions.push({x:(e.clientX-rect.left)/rect.width*100,y:(e.clientY-rect.top)/rect.height*100,w:.1,h:.1,radius:0,rotation:0,layer:managerRegions.length+1,fit:"cover"});managerSelected=managerRegions.length-1;managerDrawing.index=managerSelected}canvas.setPointerCapture(e.pointerId);drawManager()};
+$("managerCanvas").onpointerdown=e=>{if(managerTemplateIndex>=0&&managerTemplateIndex<BUILTIN_COUNT)return;const canvas=$("managerCanvas"),rect=canvas.getBoundingClientRect(),el=e.target.closest(".manager-region"),idx=el?+el.dataset.index:-1;managerSelected=idx;const resize=e.target.classList.contains("resize-handle");if(el){const r=managerRegions[idx];managerDrawing={mode:resize?"resize":"move",index:idx,startX:e.clientX,startY:e.clientY,origin:{...r}}}else{managerDrawing={mode:"create",startX:e.clientX,startY:e.clientY,rect};managerRegions.push({x:(e.clientX-rect.left)/rect.width*100,y:(e.clientY-rect.top)/rect.height*100,w:.1,h:.1,radius:0,rotation:0,layer:managerRegions.length+1,fit:"cover"});managerSelected=managerRegions.length-1;managerDrawing.index=managerSelected}canvas.setPointerCapture(e.pointerId);drawManager()};
 $("managerCanvas").onpointermove=e=>{if(!managerDrawing)return;const c=$("managerCanvas").getBoundingClientRect(),d=managerDrawing,dx=(e.clientX-d.startX)/c.width*100,dy=(e.clientY-d.startY)/c.height*100,r=managerRegions[d.index];if(d.mode==="create"){r.x=Math.max(0,Math.min(100,(d.startX-c.left)/c.width*100));r.y=Math.max(0,Math.min(100,(d.startY-c.top)/c.height*100));r.w=Math.max(.2,Math.min(100-r.x,Math.abs(dx)));r.h=Math.max(.2,Math.min(100-r.y,Math.abs(dy)));if(dx<0)r.x=Math.max(0,(d.startX-c.left)/c.width*100+dx);if(dy<0)r.y=Math.max(0,(d.startY-c.top)/c.height*100+dy)}else if(d.mode==="move"){r.x=Math.max(0,Math.min(100-r.w,d.origin.x+dx));r.y=Math.max(0,Math.min(100-r.h,d.origin.y+dy))}else{r.w=Math.max(.5,Math.min(100-r.x,d.origin.w+dx));r.h=Math.max(.5,Math.min(100-r.y,d.origin.h+dy))}drawManager()};
 $("managerCanvas").onpointerup=()=>{managerDrawing=null};
-$("addRegion").onclick=()=>{managerRegions.push({x:10,y:10,w:35,h:25,radius:0,rotation:0,layer:managerRegions.length+1,fit:"cover"});managerSelected=managerRegions.length-1;drawManager()};
-$("deleteRegion").onclick=()=>{if(managerSelected<0)return;managerRegions.splice(managerSelected,1);managerSelected=Math.min(managerSelected,managerRegions.length-1);drawManager()};
-function loadTemplateIntoManager(index){const t=templates[index];if(!t)return;managerTemplateIndex=index;managerImage=t.artwork;managerRegions=t.regions.map(r=>({...r}));managerSelected=0;$("frameName").value=t.name;$("frameCode").value=t.code||"";$("frameDescription").value=t.description||"";$("frameCollection").value=t.collection||"Frame Collection 01";$("frameActive").checked=t.active!==false;drawManager()}
+$("addRegion").onclick=()=>{if(managerTemplateIndex>=0&&managerTemplateIndex<BUILTIN_COUNT)return;managerRegions.push({x:10,y:10,w:35,h:25,radius:0,rotation:0,layer:managerRegions.length+1,fit:"cover"});managerSelected=managerRegions.length-1;drawManager()};
+$("deleteRegion").onclick=()=>{if((managerTemplateIndex>=0&&managerTemplateIndex<BUILTIN_COUNT)||managerSelected<0)return;managerRegions.splice(managerSelected,1);managerSelected=Math.min(managerSelected,managerRegions.length-1);drawManager()};
+function loadTemplateIntoManager(index){const t=templates[index];if(!t)return;managerTemplateIndex=index;managerImage=t.artwork;managerRegions=(index<BUILTIN_COUNT?BUILTIN_GEOMETRY[index]:t.regions).map(r=>({...r}));managerSelected=0;$("frameName").value=t.name;$("frameCode").value=t.code||"";$("frameDescription").value=t.description||"";$("frameCollection").value=t.collection||"Frame Collection 01";$("frameActive").checked=t.active!==false;drawManager()}
 $("newTemplate").onclick=()=>newManagerTemplate();
 function newManagerTemplate(){managerTemplateIndex=-1;managerImage=null;managerRegions=[];managerSelected=-1;$("frameName").value="";$("frameCode").value="";$("frameDescription").value="";$("managerFile").value="";$("frameActive").checked=true;drawManager()}
-$("saveTemplate").onclick=async()=>{if(!managerImage)return notify("Tải thiết kế frame lên trước.");if(!managerRegions.length)return notify("Tạo ít nhất một vùng ảnh bằng thao tác kéo trên frame.");const name=$("frameName").value.trim();if(!name)return notify("Vui lòng nhập tên frame.");const item={id:managerTemplateIndex>=0?templates[managerTemplateIndex].id:`frame-${Date.now()}`,name,code:$("frameCode").value.trim()||`C18-${Date.now().toString().slice(-6)}`,description:$("frameDescription").value.trim(),collection:$("frameCollection").value,active:$("frameActive").checked,artwork:managerImage,regions:managerRegions.map(r=>({...r})),custom:true};item.slots=item.regions.map(r=>[r.x,r.y,r.w,r.h]);try{await putSavedTemplate(item);if(managerTemplateIndex>=BUILTIN_COUNT){templates[managerTemplateIndex]=item;states[managerTemplateIndex]=item.slots.map((_,i)=>states[managerTemplateIndex]?.[i]||null)}else{templates.push(item);states.push(item.slots.map(()=>null));managerTemplateIndex=templates.length-1}render();$("managerStatus").textContent=`Đã lưu ${name} vào thư viện trên thiết bị này.`;notify("Đã lưu template.")}catch(err){notify("Không thể lưu template trong bộ nhớ trình duyệt.")}};
+$("saveTemplate").onclick=async()=>{if(managerTemplateIndex>=0&&managerTemplateIndex<BUILTIN_COUNT)return notify("Frame dựng sẵn đã được khóa cố định.");if(!managerImage)return notify("Tải thiết kế frame lên trước.");if(!managerRegions.length)return notify("Tạo ít nhất một vùng ảnh bằng thao tác kéo trên frame.");const name=$("frameName").value.trim();if(!name)return notify("Vui lòng nhập tên frame.");const item={...(managerTemplateIndex>=0?templates[managerTemplateIndex]:{}),id:managerTemplateIndex>=0?(templates[managerTemplateIndex].id||`builtin-${managerTemplateIndex}`):`frame-${Date.now()}`,builtinIndex:managerTemplateIndex>=0&&managerTemplateIndex<BUILTIN_COUNT?managerTemplateIndex:undefined,name,code:$("frameCode").value.trim()||`C18-${Date.now().toString().slice(-6)}`,description:$("frameDescription").value.trim(),collection:$("frameCollection").value,active:$("frameActive").checked,artwork:managerImage,regions:managerRegions.map(r=>({...r})),custom:true};item.slots=item.regions.map(r=>[r.x,r.y,r.w,r.h]);try{await putSavedTemplate(item);if(managerTemplateIndex>=0){templates[managerTemplateIndex]=item;states[managerTemplateIndex]=item.slots.map((_,i)=>states[managerTemplateIndex]?.[i]||null);slotLayouts[managerTemplateIndex]=undefined}else{templates.push(item);states.push(item.slots.map(()=>null));managerTemplateIndex=templates.length-1}render();$("managerStatus").textContent=`Đã lưu ${name} vào thư viện trên thiết bị này.`;notify("Đã lưu template.")}catch(err){notify("Không thể lưu template trong bộ nhớ trình duyệt.")}};
 $("deleteTemplate").onclick=async()=>{if(managerTemplateIndex<BUILTIN_COUNT)return notify("Chọn template do studio tạo để xóa.");const item=templates[managerTemplateIndex];if(!item)return;await removeSavedTemplate(item.id);templates.splice(managerTemplateIndex,1);states.splice(managerTemplateIndex,1);managerTemplateIndex=-1;newManagerTemplate();render();notify("Đã xóa template.")};
-async function loadCustomTemplates(){try{const saved=await getSavedTemplates();saved.forEach(t=>{if(!templates.some(x=>x.id===t.id)){templates.push(t);states.push(t.slots.map(()=>null))}});render()}catch(e){notify("IndexedDB không khả dụng; template chưa thể tải lại.")}}
+function enforceFrameSixGeometry(){const t=templates[FRAME6_INDEX];if(!t)return;t.regions=FRAME6_FIXED_REGIONS.map(r=>({...r}));t.slots=FRAME6_FIXED_SLOTS.map(s=>[...s]);slotLayouts[FRAME6_INDEX]=undefined}
+async function loadCustomTemplates(){try{const saved=await getSavedTemplates();saved.forEach(t=>{if(!Number.isInteger(t.builtinIndex)&&!templates.some(x=>x.id===t.id)){templates.push(t);states.push(t.slots.map(()=>null))}});render()}catch(e){notify("IndexedDB không khả dụng; template chưa thể tải lại.")}}
+async function loadBuiltinOverrides(){try{const saved=await getSavedTemplates();saved.forEach(t=>{if(Number.isInteger(t.builtinIndex)&&templates[t.builtinIndex]){const i=t.builtinIndex;templates[i]=t;states[i]=t.slots.map((_,j)=>states[i]?.[j]||null);slotLayouts[i]=undefined}});enforceFrameSixGeometry();render()}catch(e){notify("Không thể tải cấu hình frame đã lưu.")}}
 $("printSize").onchange=()=>{$("customSizeFields").style.display=$("printSize").value==="custom"?"flex":"none"};
-$("templateName").ondblclick=()=>{const t=templates[current];if(t.custom){managerTemplateIndex=current;managerImage=t.artwork;managerRegions=t.regions.map(r=>({...r}));managerSelected=0;$("frameName").value=t.name;$("frameCode").value=t.code||"";$("frameDescription").value=t.description||"";$("frameCollection").value=t.collection||"Frame Collection 01";$("frameActive").checked=t.active!==false;setManagerOpen(true)}};
+$("templateName").ondblclick=()=>{const t=templates[current];if(t.custom){managerTemplateIndex=current;managerImage=t.artwork;managerRegions=(current===FRAME6_INDEX||managerTemplateIndex===FRAME6_INDEX?FRAME6_FIXED_REGIONS:t.regions).map(r=>({...r}));managerSelected=0;$("frameName").value=t.name;$("frameCode").value=t.code||"";$("frameDescription").value=t.description||"";$("frameCollection").value=t.collection||"Frame Collection 01";$("frameActive").checked=t.active!==false;setManagerOpen(true)}};
 async function exportImage(){
  const scale=+$('scale').value,format=$("format").value;
  const size=$("printSize").value,dimensions=size==="custom"?[+$("customWidth").value,+$("customHeight").value]:size.split("x").map(Number);
- if(!dimensions[0]||!dimensions[1])return notify("Vui lòng nhập kích thước hợp lệ.");
- const dpi=+$('dpi').value,W=Math.round(dimensions[0]/2.54*dpi*scale),H=Math.round(dimensions[1]/2.54*dpi*scale),canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
+ if(!templates[current].exportNative&&(current!==1&&!dimensions[0]||current!==1&&!dimensions[1]))return notify("Vui lòng nhập kích thước hợp lệ.");
+ const activeTemplate=templates[current],dpi=+$('dpi').value;let nativeArtwork=null;
+ if(activeTemplate.exportNative&&activeTemplate.artwork)nativeArtwork=await loadImage(activeTemplate.artwork);
+ let W=activeTemplate.exportNative?nativeArtwork.naturalWidth*scale:current===1?FRAME2_W*scale:Math.round(dimensions[0]/2.54*dpi*scale),H=activeTemplate.exportNative?nativeArtwork.naturalHeight*scale:current===1?FRAME2_H*scale:Math.round(dimensions[1]/2.54*dpi*scale);if(current===3){const aspect=CANVAS_W/CANVAS_H;if(W/H>aspect)W=Math.round(H*aspect);else H=Math.round(W/aspect)}const baseW=canvasWidth(),baseH=canvasHeight(),canvas=document.createElement("canvas");canvas.width=W;canvas.height=H;
  const ctx=canvas.getContext("2d");ctx.fillStyle="#fffaf2";ctx.fillRect(0,0,W,H);
- const activeTemplate=templates[current];
- if(activeTemplate.custom&&activeTemplate.artwork){const artwork=await loadImage(activeTemplate.artwork);ctx.drawImage(artwork,0,0,W,H)}
  if(!activeTemplate.custom){ctx.fillStyle="#72513d";ctx.textAlign="center";ctx.font=`600 ${18*scale}px Arial`;ctx.fillText("CHAPTER.18 · PHOTO STUDIO",W/2,42*scale)}
  for(let i=0;i<activeTemplate.slots.length;i++){
   const activeTemplate=templates[current],s=activeTemplate.slots[i],st=states[current][i];
-  const x=s[0]/100*W,y=s[1]/100*H,w=s[2]/100*W,h=s[3]/100*H,region=activeTemplate.custom?activeTemplate.regions[i]:null;
+  const d=ensureSlotLayout(current)[i],x=d.x/baseW*W,y=d.y/baseH*H,w=d.w/baseW*W,h=d.h/baseH*H;
   ctx.save();ctx.beginPath();
-  if(region&&(region.radius||0)>0&&ctx.roundRect)ctx.roundRect(x,y,w,h,(region.radius||0)*W/$("managerCanvas").clientWidth);else ctx.rect(x,y,w,h);
+  if((d.radius||0)>0&&ctx.roundRect)ctx.roundRect(x,y,w,h,(d.radius||0)*W/baseW);else ctx.rect(x,y,w,h);
   ctx.clip();
   if(st){
-   const im=await loadImage(st.src),ratio=Math.max(w/im.width,h/im.height)*(st.zoom||1),iw=im.width*ratio,ih=im.height*ratio;
+   const im=await loadImage(st.src),ratio=(d.fit==='contain'?Math.min(w/im.width,h/im.height):Math.max(w/im.width,h/im.height))*(st.zoom||1),iw=im.width*ratio,ih=im.height*ratio;
    ctx.filter=`${filters[st.filter||"original"]} brightness(${st.brightness||100}%) contrast(${st.contrast||100}%) saturate(${st.saturation||100}%)`;
-   ctx.translate(x+w/2+(st.x||0)*scale,y+h/2+(st.y||0)*scale);ctx.rotate(((st.rotate||0)+(region?.rotation||0))*Math.PI/180);
+   ctx.translate(x+w/2+(st.x||0)*W/baseW,y+h/2+(st.y||0)*H/baseH);ctx.rotate(((st.rotate||0)+(d.rotation||0))*Math.PI/180);
    ctx.drawImage(im,-iw/2,-ih/2,iw,ih);
-  }else{ctx.fillStyle="#eee6db";ctx.fillRect(x,y,w,h);ctx.strokeStyle="#b99d7d";ctx.setLineDash([8*scale,8*scale]);ctx.strokeRect(x,y,w,h)}
+   if((d.border||0)>0){ctx.filter='none';ctx.lineWidth=d.border*W/baseW;ctx.strokeStyle='#72513d';ctx.stroke()};
+  }
   ctx.restore();ctx.filter="none";
  }
+ if(activeTemplate.custom&&activeTemplate.artwork){const artwork=nativeArtwork||await loadImage(activeTemplate.artwork);ctx.filter="none";ctx.drawImage(artwork,0,0,W,H)}
  if(!activeTemplate.custom){ctx.fillStyle="#493329";ctx.textAlign="center";ctx.font=`${24*scale}px Georgia`;ctx.fillText("EVERY MOMENT HAS A STORY",W/2,H-38*scale)}
- const a=document.createElement("a");a.download=`CHAPTER18-Frame-${current+1}.${format==="image/png"?"png":"jpg"}`;a.href=canvas.toDataURL(format,0.96);a.click();notify("Đã xuất ảnh thành công.");
+ const extension=format==="image/png"?"png":"jpg";try{const blob=await new Promise((resolve,reject)=>canvas.toBlob(result=>result?resolve(result):reject(new Error("Không thể tạo tệp ảnh.")),format,0.96));const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`CHAPTER18-Frame-${current+1}.${extension}`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify("Đã tải ảnh trực tiếp về thiết bị.")}catch(e){notify("Không thể tải ảnh. Artwork cần cho phép CORS để trình duyệt xuất ảnh.")}
 }
 render();
 loadCustomTemplates();
